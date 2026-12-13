@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Bảo mật dữ liệu: chặn mọi kết nối mạng từ mã trang (fetch, XHR, WebSocket, sendBeacon) và mọi gửi form ra ngoài -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#1769AA">
+<title>NEW HSK 3.0 Premium · HSK 1 · Hệ thống học tập &amp; luyện thi</title>
+<link rel="icon" type="image/png" href="assets/images/brand/qiu-icon.png">
+<link rel="stylesheet" href="levels/HSK1/hsk1.css">
+<link rel="stylesheet" href="shared/common.css">
+</head>
+<body class="no-student">
+<div class="top">
+  <div class="brand" onclick="Shell.home()" title="Về bản đồ HSK 1">
+    <div class="logo brand-logo"><img src="assets/images/brand/qiu-logo-sm.png" alt="Qiu Chinese" draggable="false"></div>
+    <div style="min-width:0"><span>NEW HSK 3.0 · Premium</span><small>Qiu Chinese · Hệ thống học &amp; luyện thi · dữ liệu lưu trên thiết bị</small></div>
+  </div>
+  <div class="sp"></div>
+  <div class="pill lv-only" title="Điểm kinh nghiệm">⚡ <span id="xp">0</span></div>
+  <div class="pill hide-s lv-only" title="Tổng số sao">⭐ <span id="starsTotal">0</span></div>
+  <button class="icon-btn lv-only" title="Bản đồ HSK 1" onclick="App.home()">🗺️</button>
+  <button class="icon-btn lv-only" id="stopBtn" title="Dừng âm thanh" onclick="AudioManager.stop()">⏹️</button>
+  <button class="icon-btn lv-only hide-xs" title="Nghe lại câu vừa đọc" onclick="AudioManager.replay()">🔁</button>
+  <button class="icon-btn lv-only" id="sndBtn" title="Bật/tắt âm thanh" onclick="App.toggleSound()">🔊</button>
+  <button class="icon-btn lv-only hide-xs" title="Cài đặt giọng đọc" onclick="App.settings()">⚙️</button>
+  <button class="icon-btn lv-only hide-xs" title="Hướng dẫn" onclick="App.guide()">❔</button>
+  <button class="icon-btn stu-only" title="Kết quả của em" onclick="Shell.results()">📊</button>
+  <div class="stuchip stu-only" id="stuChip" title="Đổi học viên" onclick="Shell.gate()"></div>
+</div>
+<main id="app"><div class="sh-empty" style="max-width:520px;margin:40px auto">Đang khởi động… Nếu màn hình này không đổi, hãy bật JavaScript hoặc mở bằng Chrome/Edge/Safari bản mới.</div></main>
+
+<!-- Logo chìm Qiu Chinese: hiện mờ trên mọi màn hình, không chặn thao tác -->
+<div class="qiu-watermark" aria-hidden="true"></div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<canvas class="confetti" id="confetti"></canvas>
+
+<script src="data/hsk1_img_01.js"></script>
+<script src="data/hsk1_img_02.js"></script>
+<script src="data/hsk1_img_03.js"></script>
+<script src="data/hsk1_img_04.js"></script>
+<script src="data/hsk1_img_05.js"></script>
+<script src="data/hsk1_img_06.js"></script>
+<script src="assets/images/emoji3d-map.js"></script>
+<script src="assets/images/scenes-map.js"></script>
+<script src="assets/images/vocab-map.js"></script>
+<script src="assets/images/brand/qiu-logo-data.js"></script>
+<script src="shared/database.js"></script>
+<script src="shared/class-manager.js"></script>
+<script src="shared/student-manager.js"></script>
+<script src="shared/score-manager.js"></script>
+<script src="shared/progress-manager.js"></script>
+<script src="shared/audio-manager.js"></script>
+<script src="shared/ui-manager.js"></script>
+<script src="shared/report-manager.js"></script>
+<script src="shared/game-adapter.js"></script>
+<script src="levels/HSK1/hsk1-game.js"></script>
+<script src="shared/app-shell.js"></script>
+<script>
+  Shell.boot().catch(function (e) { console.error(e); document.getElementById('app').innerHTML = '<div class="sh-empty">Không khởi động được hệ thống: ' + String(e && e.message || e) + '</div>'; });
+  window.addEventListener('pagehide', function () { try { GameAdapter.flushState(); } catch (e) {} });
+</script>
+</body>
+</html>
